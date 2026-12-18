@@ -169,27 +169,7 @@ Proje Visual Studio üzerinden de çalıştırılabilir.
 
 Uygulama çalıştırıldıktan sonra yönetici hesabıyla klinik, hizmet, veteriner ve çalışma saatleri tanımlanabilir.
 
-## 10. Proje Ekran Görüntüleri
 
-### Ana Sayfa
-
-<!-- Ana sayfa ekran görüntüsü eklenecek. -->
-
-### Admin Paneli
-
-<!-- Admin paneli ekran görüntüsü eklenecek. -->
-
-### Randevu Sistemi
-
-<!-- Randevu ekran görüntüsü eklenecek. -->
-
-### REST API
-
-<!-- REST API ekran görüntüsü eklenecek. -->
-
-### MCP Inspector
-
-<!-- MCP Inspector ekran görüntüsü eklenecek. -->
 
 ## 11. Sonuç
 
