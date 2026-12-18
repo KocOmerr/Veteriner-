@@ -1,0 +1,63 @@
+﻿@model VeterinerUygulamasi.Models.Veteriner
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+@{
+    ViewData["Title"] = "Veteriner Sil";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-4">
+
+    <h2>Veteriner Sil</h2>
+    <hr />
+
+    <div class="alert alert-warning">
+        Bu veterineri silmek istediğinizden emin misiniz?
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+
+            <dl class="row">
+
+                <dt class="col-sm-3">Ad Soyad</dt>
+                <dd class="col-sm-9">@Model.AdSoyad</dd>
+
+                <dt class="col-sm-3">Uzmanlık Alanı</dt>
+                <dd class="col-sm-9">@Model.UzmanlikAlani</dd>
+
+                <dt class="col-sm-3">Deneyim</dt>
+                <dd class="col-sm-9">@Model.DeneyimYili yıl</dd>
+
+                <dt class="col-sm-3">Hakkında</dt>
+                <dd class="col-sm-9">@Model.Hakkinda</dd>
+
+                <dt class="col-sm-3">Durum</dt>
+                <dd class="col-sm-9">
+                    @(Model.AktifMi ? "Aktif" : "Pasif")
+                </dd>
+
+            </dl>
+
+            <form asp-area="Admin"
+                  asp-controller="Veteriner"
+                  asp-action="Sil"
+                  asp-route-id="@Model.Id"
+                  method="post">
+
+                <input type="hidden" asp-for="Id" />
+
+                <button type="submit" class="btn btn-danger">
+                    Sil
+                </button>
+
+                <a asp-action="Index" class="btn btn-secondary">
+                    Vazgeç
+                </a>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>

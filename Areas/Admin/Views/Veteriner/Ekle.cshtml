@@ -1,0 +1,95 @@
+﻿@model VeterinerUygulamasi.Models.Veteriner
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+@{
+    ViewData["Title"] = "Yeni Veteriner Ekle";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-4">
+
+    <h2>Yeni Veteriner Ekle</h2>
+    <hr />
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+
+            <form asp-area="Admin"
+                  asp-controller="Veteriner"
+                  asp-action="Ekle"
+                  method="post">
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger"></div>
+
+                <div class="mb-3">
+                    <label asp-for="AdSoyad" class="form-label">
+                        Ad Soyad
+                    </label>
+                    <input asp-for="AdSoyad"
+                           class="form-control" />
+                    <span asp-validation-for="AdSoyad"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="UzmanlikAlani" class="form-label">
+                        Uzmanlık Alanı
+                    </label>
+                    <input asp-for="UzmanlikAlani"
+                           class="form-control" />
+                    <span asp-validation-for="UzmanlikAlani"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="DeneyimYili" class="form-label">
+                        Deneyim Yılı
+                    </label>
+                    <input asp-for="DeneyimYili"
+                           type="number"
+                           min="0"
+                           max="60"
+                           class="form-control" />
+                    <span asp-validation-for="DeneyimYili"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Hakkinda" class="form-label">
+                        Hakkında
+                    </label>
+                    <textarea asp-for="Hakkinda"
+                              class="form-control"
+                              rows="4"></textarea>
+                    <span asp-validation-for="Hakkinda"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="form-check mb-3">
+                    <input asp-for="AktifMi"
+                           class="form-check-input" />
+                    <label asp-for="AktifMi"
+                           class="form-check-label">
+                        Veteriner Aktif
+                    </label>
+                </div>
+
+                <button type="submit" class="btn btn-success">
+                    Kaydet
+                </button>
+
+                <a asp-action="Index" class="btn btn-secondary">
+                    Geri Dön
+                </a>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="~/Views/Shared/_ValidationScriptsPartial.cshtml" />
+}

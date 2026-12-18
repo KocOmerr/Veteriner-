@@ -1,0 +1,52 @@
+@{
+    ViewData["Title"] = "Yönetim Paneli";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<section class="dashboard-heading mb-4">
+    <h1>Yönetim Paneli</h1>
+    <p class="mb-0">Kliniğinizin kayıtlarını ve günlük işlemlerini yönetin.</p>
+</section>
+
+<div class="row g-3 g-lg-4">
+    <div class="col-sm-6 col-lg-4">
+        <a class="card stat-card h-100 text-decoration-none" asp-area="Admin" asp-controller="Veteriner" asp-action="Index">
+            <div class="stat-top"><span>Veterinerler</span><span class="stat-symbol" aria-hidden="true">✚</span></div>
+            <strong>@ViewBag.VeterinerSayisi</strong>
+            <span class="stat-link">Veterinerleri yönet →</span>
+        </a>
+    </div>
+    <div class="col-sm-6 col-lg-4">
+        <a class="card stat-card h-100 text-decoration-none" asp-area="Admin" asp-controller="Hizmet" asp-action="Index">
+            <div class="stat-top"><span>Hizmetler</span><span class="stat-symbol" aria-hidden="true">✓</span></div>
+            <strong>@ViewBag.HizmetSayisi</strong>
+            <span class="stat-link">Hizmetleri yönet →</span>
+        </a>
+    </div>
+    <div class="col-sm-6 col-lg-4">
+        <div class="card stat-card h-100">
+            <div class="stat-top"><span>Evcil Hayvanlar</span><span class="stat-symbol" aria-hidden="true">♥</span></div>
+            <strong>@ViewBag.HayvanSayisi</strong>
+        </div>
+    </div>
+    <div class="col-sm-6 col-lg-4">
+        <a class="card stat-card h-100 text-decoration-none" asp-area="" asp-controller="Randevu" asp-action="Index">
+            <div class="stat-top"><span>Randevular</span><span class="stat-symbol" aria-hidden="true">◷</span></div>
+            <strong>@ViewBag.RandevuSayisi</strong>
+            <span class="stat-link">Randevuları görüntüle →</span>
+        </a>
+    </div>
+    <div class="col-sm-6 col-lg-4">
+        <div class="card stat-card h-100">
+            <div class="stat-top"><span>Kullanıcılar</span><span class="stat-symbol" aria-hidden="true">●</span></div>
+            <strong>@ViewBag.KullaniciSayisi</strong>
+        </div>
+    </div>
+    <div class="col-sm-6 col-lg-4">
+        <a class="card stat-card stat-settings h-100 text-decoration-none" asp-area="Admin" asp-controller="Klinik" asp-action="Index">
+            <div class="stat-top"><span>Klinik ayarları</span><span class="stat-symbol" aria-hidden="true">⚙</span></div>
+            <p>Çalışma saatlerini ve klinik bilgilerini düzenleyin.</p>
+            <span class="stat-link">Klinik bilgileri →</span>
+        </a>
+    </div>
+</div>

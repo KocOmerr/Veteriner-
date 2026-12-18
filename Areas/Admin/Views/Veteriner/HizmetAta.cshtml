@@ -1,0 +1,82 @@
+﻿@model VeterinerUygulamasi.ViewModels.VeterinerHizmetViewModel
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+@{
+    ViewData["Title"] = "Veterinere Hizmet Ata";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-4">
+
+    <h2>Veterinere Hizmet Ata</h2>
+    <hr />
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+
+            <h5>Veteriner: @Model.VeterinerAdi</h5>
+
+            <p class="text-muted">
+                Veterinerin verebileceği hizmetleri seçiniz.
+            </p>
+
+            <form asp-area="Admin"
+                  asp-controller="Veteriner"
+                  asp-action="HizmetAta"
+                  method="post">
+
+                <input type="hidden" asp-for="VeterinerId" />
+
+                @foreach (var hizmet in Model.Hizmetler)
+                {
+                    <div class="form-check mb-3">
+
+                        <input type="checkbox"
+                               class="form-check-input"
+                               name="SecilenHizmetIdleri"
+                               value="@hizmet.Id"
+                               id="hizmet_@hizmet.Id"
+                               checked="@Model.SecilenHizmetIdleri.Contains(hizmet.Id)" />
+
+                        <label class="form-check-label"
+                               for="hizmet_@hizmet.Id">
+
+                            @hizmet.HizmetAdi
+                            - @hizmet.Sure dakika
+                            - @hizmet.Ucret.ToString("N2") TL
+
+                            @if (!hizmet.AktifMi)
+                            {
+                                <span class="text-danger">
+                                    (Pasif)
+                                </span>
+                            }
+
+                        </label>
+
+                    </div>
+                }
+
+                @if (!Model.Hizmetler.Any())
+                {
+                    <div class="alert alert-warning">
+                        Henüz hizmet eklenmemiştir.
+                    </div>
+                }
+
+                <hr />
+
+                <button type="submit" class="btn btn-success">
+                    Kaydet
+                </button>
+
+                <a asp-action="Index" class="btn btn-secondary">
+                    Geri Dön
+                </a>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>

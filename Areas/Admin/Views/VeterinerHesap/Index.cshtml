@@ -1,0 +1,2 @@
+@model Veteriner
+<h2>Veteriner hesabı: @Model.AdSoyad</h2>@if(TempData["HataMesaji"] != null){<div class="alert alert-danger">@TempData["HataMesaji"]</div>}@if(Model.KullaniciId==null){<form asp-action="Olustur" method="post" class="card p-4"><input type="hidden" name="id" value="@Model.Id"/><label>E-posta</label><input name="eposta" type="email" required class="form-control"/><label>Parola</label><input name="sifre" type="password" minlength="8" required class="form-control"/><button class="btn btn-success mt-3">Hesap oluştur</button></form>}else{<p>Hesap mevcut.</p>}

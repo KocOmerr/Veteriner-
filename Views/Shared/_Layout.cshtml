@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewData["Title"] - Veteriner Kliniği</title>
+
+    <link rel="stylesheet"
+          href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <link rel="stylesheet"
+          href="~/css/site.css"
+          asp-append-version="true" />
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar navbar-expand-xl navbar-light clinic-navbar">
+
+            <div class="container">
+
+                <a class="navbar-brand fw-bold d-flex align-items-center gap-2"
+                   asp-area=""
+                   asp-controller="Home"
+                   asp-action="Index">
+                    <span class="clinic-mark" aria-hidden="true">+</span>
+                    <span>Veteriner Kliniği</span>
+                </a>
+
+                <button class="navbar-toggler"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#anaMenu">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="anaMenu">
+
+                    <ul class="navbar-nav me-auto">
+
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               asp-area=""
+                               asp-controller="Home"
+                               asp-action="Index">
+                                Ana Sayfa
+                            </a>
+                        </li>
+
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link"
+                                   asp-area="Admin"
+                                   asp-controller="Home"
+                                   asp-action="Index">
+                                    Admin Paneli
+                                </a>
+                            </li>
+                        }
+
+                        @if (User.IsInRole("Veteriner"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link"
+                                   asp-area="Veteriner"
+                                   asp-controller="Home"
+                                   asp-action="Index">
+                                    Veteriner Paneli
+                                </a>
+                            </li>
+                        }
+
+                    @if(User.IsInRole("Uye")){<li><a class="nav-link" asp-area="" asp-controller="Hayvan" asp-action="Index">Hayvanlarım</a></li>}
+@if(User.Identity?.IsAuthenticated==true){<li><a class="nav-link" asp-area="" asp-controller="Randevu" asp-action="Index">Randevular</a></li>}
+@if(User.IsInRole("Admin")||User.IsInRole("Veteriner")){<li><a class="nav-link" asp-area="" asp-controller="Asi" asp-action="Index">Aşılar</a></li>}
+@if(User.IsInRole("Admin")){<li><a class="nav-link" asp-area="Admin" asp-controller="Klinik" asp-action="Index">Klinik</a></li><li><a class="nav-link" asp-area="Admin" asp-controller="Hizmet" asp-action="Index">Hizmetler</a></li><li><a class="nav-link" asp-area="Admin" asp-controller="Veteriner" asp-action="Index">Veterinerler</a></li>}
+</ul>
+                    <ul class="navbar-nav align-items-center">
+
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <li class="nav-item me-3">
+                                <span class="navbar-text">
+                                    @User.Identity.Name
+                                </span>
+                            </li>
+
+                            <li class="nav-item">
+                                <form asp-area=""
+                                      asp-controller="Hesap"
+                                      asp-action="Cikis"
+                                      method="post">
+
+                                    <button type="submit"
+                                            class="btn btn-outline-danger">
+                                        Çıkış Yap
+                                    </button>
+
+                                </form>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item me-2">
+                                <a class="btn btn-outline-success"
+                                   asp-area=""
+                                   asp-controller="Hesap"
+                                   asp-action="Giris">
+                                    Giriş Yap
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="btn btn-success"
+                                   asp-area=""
+                                   asp-controller="Hesap"
+                                   asp-action="Kayit">
+                                    Üye Ol
+                                </a>
+                            </li>
+                        }
+
+                    </ul>
+
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container clinic-content">
+        <main role="main" class="pb-4">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="footer text-muted">
+        <div class="container">
+            &copy; 2026 Veteriner Kliniği <span class="footer-divider">·</span> Randevu ve hasta takip sistemi
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+    <script src="~/js/site.js"
+            asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

@@ -1,0 +1,116 @@
+﻿@model VeterinerUygulamasi.Models.Klinik
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+@{
+    ViewData["Title"] = "Klinik Bilgileri";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-4">
+
+    <h2>Klinik Bilgileri</h2>
+    <hr />
+
+    @if (TempData["BasariMesaji"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["BasariMesaji"]
+        </div>
+    }
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+
+            <form asp-area="Admin"
+                  asp-controller="Klinik"
+                  asp-action="Index"
+                  method="post">
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger"></div>
+
+                <div class="mb-3">
+                    <label asp-for="KlinikAdi" class="form-label">
+                        Klinik Adı
+                    </label>
+                    <input asp-for="KlinikAdi" class="form-control" />
+                    <span asp-validation-for="KlinikAdi"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Adres" class="form-label">
+                        Adres
+                    </label>
+                    <textarea asp-for="Adres"
+                              class="form-control"
+                              rows="3"></textarea>
+                    <span asp-validation-for="Adres"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Telefon" class="form-label">
+                        Telefon
+                    </label>
+                    <input asp-for="Telefon" class="form-control" />
+                    <span asp-validation-for="Telefon"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Eposta" class="form-label">
+                        E-posta
+                    </label>
+                    <input asp-for="Eposta" class="form-control" />
+                    <span asp-validation-for="Eposta"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="AcilisSaati" class="form-label">
+                            Açılış Saati
+                        </label>
+                        <input asp-for="AcilisSaati"
+                               type="time"
+                               class="form-control" />
+                        <span asp-validation-for="AcilisSaati"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="KapanisSaati" class="form-label">
+                            Kapanış Saati
+                        </label>
+                        <input asp-for="KapanisSaati"
+                               type="time"
+                               class="form-control" />
+                        <span asp-validation-for="KapanisSaati"
+                              class="text-danger"></span>
+                    </div>
+
+                </div>
+
+                <button type="submit" class="btn btn-success">
+                    Kaydet
+                </button>
+
+                <a asp-area="Admin"
+                   asp-controller="Home"
+                   asp-action="Index"
+                   class="btn btn-secondary">
+                    Geri Dön
+                </a>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

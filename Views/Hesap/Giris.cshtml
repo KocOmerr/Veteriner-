@@ -1,0 +1,78 @@
+﻿@model VeterinerUygulamasi.ViewModels.GirisViewModel
+
+@{
+    ViewData["Title"] = "Giriş Yap";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+
+            <div class="card shadow">
+                <div class="card-body p-4">
+
+                    <h2 class="text-center mb-4">Giriş Yap</h2>
+
+                    <form asp-controller="Hesap"
+                          asp-action="Giris"
+                          method="post">
+
+                        <div asp-validation-summary="ModelOnly"
+                             class="text-danger"></div>
+
+                        <div class="mb-3">
+                            <label asp-for="Eposta"
+                                   class="form-label"></label>
+
+                            <input asp-for="Eposta"
+                                   class="form-control" />
+
+                            <span asp-validation-for="Eposta"
+                                  class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Sifre"
+                                   class="form-label"></label>
+
+                            <input asp-for="Sifre"
+                                   class="form-control" />
+
+                            <span asp-validation-for="Sifre"
+                                  class="text-danger"></span>
+                        </div>
+
+                        <div class="form-check mb-3">
+                            <input asp-for="BeniHatirla"
+                                   class="form-check-input" />
+
+                            <label asp-for="BeniHatirla"
+                                   class="form-check-label"></label>
+                        </div>
+
+                        <button type="submit"
+                                class="btn btn-success w-100">
+                            Giriş Yap
+                        </button>
+
+                    </form>
+
+                    <div class="text-center mt-3">
+                        Hesabınız yok mu?
+
+                        <a asp-controller="Hesap"
+                           asp-action="Kayit">
+                            Üye Ol
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

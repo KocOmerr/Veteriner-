@@ -1,0 +1,65 @@
+﻿@model VeterinerUygulamasi.Models.Hizmet
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+@{
+    ViewData["Title"] = "Hizmet Sil";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-4">
+
+    <h2>Hizmet Sil</h2>
+    <hr />
+
+    <div class="alert alert-warning">
+        Bu hizmeti silmek istediğinizden emin misiniz?
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+
+            <dl class="row">
+
+                <dt class="col-sm-3">Hizmet Adı</dt>
+                <dd class="col-sm-9">@Model.HizmetAdi</dd>
+
+                <dt class="col-sm-3">Açıklama</dt>
+                <dd class="col-sm-9">@Model.Aciklama</dd>
+
+                <dt class="col-sm-3">Süre</dt>
+                <dd class="col-sm-9">@Model.Sure dakika</dd>
+
+                <dt class="col-sm-3">Ücret</dt>
+                <dd class="col-sm-9">
+                    @Model.Ucret.ToString("N2") ₺
+                </dd>
+
+                <dt class="col-sm-3">Durum</dt>
+                <dd class="col-sm-9">
+                    @(Model.AktifMi ? "Aktif" : "Pasif")
+                </dd>
+
+            </dl>
+
+            <form asp-area="Admin"
+                  asp-controller="Hizmet"
+                  asp-action="Sil"
+                  asp-route-id="@Model.Id"
+                  method="post">
+
+                <input type="hidden" asp-for="Id" />
+
+                <button type="submit" class="btn btn-danger">
+                    Sil
+                </button>
+
+                <a asp-action="Index" class="btn btn-secondary">
+                    Vazgeç
+                </a>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>

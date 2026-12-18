@@ -1,0 +1,100 @@
+﻿@model VeterinerUygulamasi.Models.Hizmet
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+@{
+    ViewData["Title"] = "Hizmet Düzenle";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-4">
+
+    <h2>Hizmet Düzenle</h2>
+    <hr />
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+
+            <form asp-area="Admin"
+                  asp-controller="Hizmet"
+                  asp-action="Guncelle"
+                  asp-route-id="@Model.Id"
+                  method="post">
+
+                <input type="hidden" asp-for="Id" />
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger"></div>
+
+                <div class="mb-3">
+                    <label asp-for="HizmetAdi" class="form-label">
+                        Hizmet Adı
+                    </label>
+                    <input asp-for="HizmetAdi" class="form-control" />
+                    <span asp-validation-for="HizmetAdi"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Aciklama" class="form-label">
+                        Açıklama
+                    </label>
+                    <textarea asp-for="Aciklama"
+                              class="form-control"
+                              rows="3"></textarea>
+                    <span asp-validation-for="Aciklama"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Sure" class="form-label">
+                        Hizmet Süresi (Dakika)
+                    </label>
+                    <input asp-for="Sure"
+                           type="number"
+                           min="1"
+                           max="480"
+                           class="form-control" />
+                    <span asp-validation-for="Sure"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Ucret" class="form-label">
+                        Hizmet Ücreti (TL)
+                    </label>
+                    <input asp-for="Ucret"
+                           type="number"
+                           step="0.01"
+                           min="0.01"
+                           class="form-control" />
+                    <span asp-validation-for="Ucret"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="form-check mb-3">
+                    <input asp-for="AktifMi"
+                           class="form-check-input" />
+                    <label asp-for="AktifMi"
+                           class="form-check-label">
+                        Hizmet Aktif
+                    </label>
+                </div>
+
+                <button type="submit" class="btn btn-warning">
+                    Güncelle
+                </button>
+
+                <a asp-action="Index" class="btn btn-secondary">
+                    Geri Dön
+                </a>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="~/Views/Shared/_ValidationScriptsPartial.cshtml" />
+}

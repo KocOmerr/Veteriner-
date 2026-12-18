@@ -1,0 +1,113 @@
+﻿@model IEnumerable<VeterinerUygulamasi.Models.Hizmet>
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+@{
+    ViewData["Title"] = "Hizmet Yönetimi";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center">
+        <h2>Hizmet Yönetimi</h2>
+
+        <a asp-action="Ekle" class="btn btn-success">
+            Yeni Hizmet Ekle
+        </a>
+    </div>
+
+    <hr />
+
+    @if (TempData["BasariMesaji"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["BasariMesaji"]
+        </div>
+    }
+
+    @if (TempData["HataMesaji"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["HataMesaji"]
+        </div>
+    }
+
+    <div class="table-responsive">
+
+        <table class="table table-bordered table-hover">
+
+            <thead class="table-dark">
+                <tr>
+                    <th>Hizmet Adı</th>
+                    <th>Açıklama</th>
+                    <th>Süre</th>
+                    <th>Ücret</th>
+                    <th>Durum</th>
+                    <th>İşlemler</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                @foreach (var hizmet in Model)
+                {
+                    <tr>
+                        <td>@hizmet.HizmetAdi</td>
+                        <td>@hizmet.Aciklama</td>
+                        <td>@hizmet.Sure dk</td>
+                        <td>@hizmet.Ucret.ToString("N2") ₺</td>
+
+                        <td>
+                            @if (hizmet.AktifMi)
+                            {
+                                <span class="badge bg-success">
+                                    Aktif
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary">
+                                    Pasif
+                                </span>
+                            }
+                        </td>
+
+                        <td>
+                            <a asp-action="Guncelle"
+                               asp-route-id="@hizmet.Id"
+                               class="btn btn-warning btn-sm">
+                                Düzenle
+                            </a>
+
+                            <a asp-action="Sil"
+                               asp-route-id="@hizmet.Id"
+                               class="btn btn-danger btn-sm">
+                                Sil
+                            </a>
+                        </td>
+                    </tr>
+                }
+
+                @if (!Model.Any())
+                {
+                    <tr>
+                        <td colspan="6" class="text-center">
+                            Henüz hizmet eklenmemiştir.
+                        </td>
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <a asp-area="Admin"
+       asp-controller="Home"
+       asp-action="Index"
+       class="btn btn-secondary">
+        Yönetim Paneline Dön
+    </a>
+
+</div>

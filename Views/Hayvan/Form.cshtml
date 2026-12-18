@@ -1,0 +1,11 @@
+@model EvcilHayvan
+@{ViewData["Title"]="Evcil hayvan bilgileri";}
+<h2>Evcil hayvan bilgileri</h2><form asp-action="Kaydet" method="post" class="card p-4"><div asp-validation-summary="All" class="text-danger"></div><input asp-for="Id" type="hidden" />
+<div class="mb-3"><label asp-for="HayvanAdi" class="form-label">Adı</label><input asp-for="HayvanAdi" type="text" class="form-control"  /><span asp-validation-for="HayvanAdi" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="Tur" class="form-label">Tür</label><input asp-for="Tur" type="text" class="form-control"  /><span asp-validation-for="Tur" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="Irk" class="form-label">Irk</label><input asp-for="Irk" type="text" class="form-control"  /><span asp-validation-for="Irk" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="DogumTarihi" class="form-label">Doğum tarihi</label><input asp-for="DogumTarihi" type="date" class="form-control"  /><span asp-validation-for="DogumTarihi" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="Kilo" class="form-label">Kilo</label><input asp-for="Kilo" type="number" class="form-control" step="any" /><span asp-validation-for="Kilo" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="Cinsiyet" class="form-label">Cinsiyet</label><input asp-for="Cinsiyet" type="text" class="form-control"  /><span asp-validation-for="Cinsiyet" class="text-danger"></span></div>
+<button class="btn btn-success">Kaydet</button><a asp-action="Index" class="btn btn-link">Geri</a></form>
+@section Scripts { <partial name="~/Views/Shared/_ValidationScriptsPartial.cshtml" /> }

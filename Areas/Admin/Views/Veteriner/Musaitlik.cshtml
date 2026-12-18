@@ -1,0 +1,202 @@
+﻿@model VeterinerUygulamasi.ViewModels.VeterinerMusaitlikViewModel
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+@{
+    ViewData["Title"] = "Veteriner Çalışma Saatleri";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    var gunler = new Dictionary<DayOfWeek, string>
+    {
+        { DayOfWeek.Monday, "Pazartesi" },
+        { DayOfWeek.Tuesday, "Salı" },
+        { DayOfWeek.Wednesday, "Çarşamba" },
+        { DayOfWeek.Thursday, "Perşembe" },
+        { DayOfWeek.Friday, "Cuma" },
+        { DayOfWeek.Saturday, "Cumartesi" },
+        { DayOfWeek.Sunday, "Pazar" }
+    };
+}
+
+<div class="container mt-4">
+
+    <h2>Veteriner Çalışma Saatleri</h2>
+
+    <h5>Veteriner: @Model.VeterinerAdi</h5>
+
+    <hr />
+
+    @if (TempData["BasariMesaji"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["BasariMesaji"]
+        </div>
+    }
+
+    @if (TempData["HataMesaji"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["HataMesaji"]
+        </div>
+    }
+
+    <div class="card shadow-sm mb-4">
+
+        <div class="card-header">
+            Yeni Çalışma Saati Ekle
+        </div>
+
+        <div class="card-body">
+
+            <form asp-area="Admin"
+                  asp-controller="Veteriner"
+                  asp-action="MusaitlikEkle"
+                  method="post">
+
+                <input type="hidden" asp-for="VeterinerId" />
+
+                <div class="row">
+
+                    <div class="col-md-4 mb-3">
+
+                        <label asp-for="Gun" class="form-label">
+                            Çalışma Günü
+                        </label>
+
+                        <select asp-for="Gun" class="form-select">
+
+                            @foreach (var gun in gunler)
+                            {
+                                <option value="@gun.Key">
+                                    @gun.Value
+                                </option>
+                            }
+
+                        </select>
+
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+
+                        <label asp-for="BaslangicSaati"
+                               class="form-label">
+                            Başlangıç Saati
+                        </label>
+
+                        <input asp-for="BaslangicSaati"
+                               type="time"
+                               asp-format="{0:HH:mm}"
+                               class="form-control"
+                               required />
+
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+
+                        <label asp-for="BitisSaati"
+                               class="form-label">
+                            Bitiş Saati
+                        </label>
+
+                        <input asp-for="BitisSaati"
+                               type="time"
+                               asp-format="{0:HH:mm}"
+                               class="form-control"
+                               required />
+
+                    </div>
+
+                </div>
+
+                <button type="submit" class="btn btn-success">
+                    Çalışma Saati Ekle
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <h4>Mevcut Çalışma Saatleri</h4>
+
+    <div class="table-responsive">
+
+        <table class="table table-bordered table-hover">
+
+            <thead class="table-dark">
+
+                <tr>
+                    <th>Gün</th>
+                    <th>Başlangıç Saati</th>
+                    <th>Bitiş Saati</th>
+                    <th>İşlemler</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                @foreach (var musaitlik in Model.Musaitlikler
+                    .OrderBy(m => ((int)m.Gun + 6) % 7)
+                    .ThenBy(m => m.BaslangicSaati))
+                {
+                    <tr>
+
+                        <td>@gunler[musaitlik.Gun]</td>
+
+                        <td>
+                            @musaitlik.BaslangicSaati.ToString("HH:mm")
+                        </td>
+
+                        <td>
+                            @musaitlik.BitisSaati.ToString("HH:mm")
+                        </td>
+
+                        <td>
+
+                            <form asp-area="Admin"
+                                  asp-controller="Veteriner"
+                                  asp-action="MusaitlikSil"
+                                  method="post"
+                                  onsubmit="return confirm('Bu çalışma saati silinsin mi?');">
+
+                                <input type="hidden"
+                                       name="id"
+                                       value="@musaitlik.Id" />
+
+                                <input type="hidden"
+                                       name="veterinerId"
+                                       value="@Model.VeterinerId" />
+
+                                <button type="submit"
+                                        class="btn btn-danger btn-sm">
+                                    Sil
+                                </button>
+
+                            </form>
+
+                        </td>
+
+                    </tr>
+                }
+
+                @if (!Model.Musaitlikler.Any())
+                {
+                    <tr>
+                        <td colspan="4" class="text-center">
+                            Henüz çalışma saati eklenmemiştir.
+                        </td>
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        Veteriner Listesine Dön
+    </a>
+
+</div>
